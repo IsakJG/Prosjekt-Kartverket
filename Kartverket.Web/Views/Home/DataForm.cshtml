@@ -1,0 +1,32 @@
+@model bacit25.Models.HinderData
+
+@{
+    ViewData["Title"] = "Registrer Hinder";
+}
+
+<!-- For mer informasjon om enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860 -->
+
+<div>
+    <h1>Obstacle Registration Form</h1>
+    <p>Vennligst registrer hinder:</p>
+    <form asp-action="DataForm" method="post">
+        <div>
+            <label asp-for="Navn">Obstacle Name:</label>
+            <input asp-for="Navn" />
+        </div>
+
+        <div>
+            <label asp-for="Height">Obstacle Height in meters:</label>
+            <input asp-for="Height" />
+        </div>
+
+        <div>
+            <label asp-for="HinderBeskrivelse">Obstacle Description:</label>
+            <input asp-for="HinderBeskrivelse" />
+        </div>
+
+        <div>
+            <button type="Send inn luftfartshinder">Submit Data</button>
+        </div>
+    </form>
+</div>

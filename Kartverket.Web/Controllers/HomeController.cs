@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Kartverket.Web.Models;
+using bacit25.Models;
 
 namespace Kartverket.Web.Controllers;
 
@@ -13,9 +14,24 @@ public class HomeController : Controller
         _logger = logger;
     }
 
-    public IActionResult Index()
+
+    public IActionResult Index() // Index() håndterer http forespørsler
     {
         return View();
+    }
+
+    [HttpGet]
+
+    public ActionResult DataForm()
+    {
+        return View();
+    }
+
+    [HttpPost]
+
+    public ActionResult DataForm(HinderData hinderData)
+    {
+        return View("Oversikt", hinderData);
     }
 
     public IActionResult Privacy()
